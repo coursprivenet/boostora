@@ -162,6 +162,12 @@ function CatalogueContent() {
   const selectClass =
     "mt-1.5 w-full rounded-lg border border-ink-200 px-2.5 py-2 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-brand-400";
   const activeFilterCount = [typeFilter, targetingFilter !== "all", refillOnly, sort !== "default"].filter(Boolean).length;
+  const resetFilters = () => {
+    setTypeFilter(null);
+    setTargetingFilter("all");
+    setRefillOnly(false);
+    setSort("default");
+  };
   const filterControls = (
     <div className="rounded-xl2 border border-ink-200 bg-white p-4 shadow-[0_3px_12px_rgba(10,11,15,0.04)] lg:border-2 lg:border-ink-900 lg:shadow-none">
       <div className="flex items-center gap-1.5">
@@ -206,17 +212,17 @@ function CatalogueContent() {
 
   return (
     <main>
-      <section className="border-b-2 border-ink-900 bg-[#FFFBF0] px-4 py-8 sm:px-6 sm:py-12">
+      <section className="border-b-2 border-ink-900 bg-[#FFFBF0] px-4 py-5 sm:px-6 sm:py-12">
         <div className="mx-auto max-w-5xl">
-          <div className="flex flex-col items-center gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col items-center gap-4 md:flex-row md:items-center md:justify-between">
             <div className="text-center md:text-left flex-1">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-ink-500 sm:text-sm">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-500 sm:text-sm">
                 Catalogue complet · Tous réseaux
               </p>
-              <h1 className="mt-3 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">
+              <h1 className="mt-2 max-w-2xl text-[28px] font-bold leading-[1.08] tracking-tight text-ink-900 sm:mt-3 sm:text-4xl lg:text-5xl">
                 Achète des abonnés, vues, likes et partages pour tous tes réseaux.
               </h1>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-600 sm:text-base">
+              <p className="mt-3 hidden max-w-xl text-sm leading-relaxed text-ink-600 sm:block sm:text-base">
                 Explore l&apos;ensemble de nos services pour propulser ta visibilité sur Instagram, TikTok, Facebook, YouTube et plus.
                 Choisis ton offre, ajuste la quantité selon tes objectifs et règle en Francs CFA par Mobile Money en toute simplicité.
               </p>
@@ -225,12 +231,12 @@ function CatalogueContent() {
             <img
               src="/illustrations/hero/jump.svg"
               alt="Wassago Catalogue"
-              className="animate-hero-float w-28 shrink-0 sm:w-36 lg:w-44"
+              className="hidden w-28 shrink-0 animate-hero-float sm:block sm:w-36 lg:w-44"
               style={{ animationDuration: "5s" }}
             />
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">
+          <div className="mt-8 hidden grid-cols-1 gap-3 text-left sm:grid sm:grid-cols-3">
             <div className="flex items-center gap-3 rounded-xl2 border-2 border-ink-900 bg-white p-3.5 shadow-sm">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-black text-ink-900">
                 01
@@ -253,12 +259,12 @@ function CatalogueContent() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 sm:py-8 overflow-x-hidden">
+      <section className="mx-auto w-full max-w-[1600px] px-4 py-5 sm:px-6 sm:py-8 overflow-x-hidden">
         {platforms.length > 0 && (
-          <div className="mb-6 flex flex-wrap justify-center gap-1.5 sm:gap-2">
+          <div className="scrollbar-none -mx-4 mb-5 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mb-6 sm:flex-wrap sm:justify-center sm:px-0">
             <button
               onClick={() => setPlatformFilter(null)}
-              className={`inline-flex items-center gap-2 rounded-full border-2 border-ink-900 px-3.5 py-1.5 text-xs sm:text-sm font-semibold uppercase transition-all active:scale-95 ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-ink-900 px-3.5 py-2 text-xs sm:text-sm font-semibold uppercase transition-all active:scale-95 ${
                 platformFilter === null
                   ? "bg-ink-900 text-brand-500 shadow-sm"
                   : "bg-white text-ink-900 hover:bg-brand-300/40"
@@ -278,7 +284,7 @@ function CatalogueContent() {
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
               </svg>
               <span>Tous</span>
-              <span className={`text-[11px] font-bold ${platformFilter === null ? "text-brand-300" : "text-ink-400"}`}>
+              <span className={`hidden text-[11px] font-bold sm:inline ${platformFilter === null ? "text-brand-300" : "text-ink-400"}`}>
                 ({services?.length ?? 0})
               </span>
             </button>
@@ -293,7 +299,7 @@ function CatalogueContent() {
                 <button
                   key={pf}
                   onClick={() => setPlatformFilter(pf)}
-                  className={`inline-flex items-center gap-2 rounded-full border-2 border-ink-900 px-3.5 py-1.5 text-xs sm:text-sm font-semibold uppercase transition-all active:scale-95 ${
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-ink-900 px-3.5 py-2 text-xs sm:text-sm font-semibold uppercase transition-all active:scale-95 ${
                     platformFilter === pf
                       ? "bg-ink-900 text-brand-500 shadow-sm"
                       : "bg-white text-ink-900 hover:bg-brand-300/40"
@@ -303,7 +309,7 @@ function CatalogueContent() {
                     <NetworkLogo network={slug} className="h-4 w-4 shrink-0" />
                   )}
                   <span>{PLATFORM_LABELS[pf] ?? pf}</span>
-                  <span className={`text-[11px] font-bold ${platformFilter === pf ? "text-brand-300" : "text-ink-400"}`}>
+                  <span className={`hidden text-[11px] font-bold sm:inline ${platformFilter === pf ? "text-brand-300" : "text-ink-400"}`}>
                     ({count})
                   </span>
                 </button>
@@ -321,14 +327,14 @@ function CatalogueContent() {
           </aside>
 
           <div className="min-w-0 flex-1">
-            <div className="mb-4 flex items-center justify-between lg:hidden">
-              <span className="text-xs text-ink-500">
-                {filtered.length} service{filtered.length > 1 ? "s" : ""}
+            <div className="mb-4 flex items-center justify-between rounded-xl2 border border-ink-200 bg-white p-3 shadow-[0_3px_12px_rgba(10,11,15,0.04)] lg:hidden">
+              <span className="text-sm font-semibold text-ink-900">
+                {filtered.length} offre{filtered.length > 1 ? "s" : ""}
               </span>
               <button
                 type="button"
                 onClick={() => setFiltersOpen((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink-900 shadow-sm"
+                className="inline-flex items-center gap-1.5 rounded-lg border-2 border-ink-900 bg-brand-500 px-3 py-2 text-xs font-bold text-ink-900 active:scale-95"
               >
                 <span>Filtres</span>
                 {activeFilterCount > 0 && (
@@ -341,8 +347,21 @@ function CatalogueContent() {
             </div>
 
             {filtersOpen && (
-              <div className="mb-6 lg:hidden">
-                {filterControls}
+              <div className="fixed inset-0 z-[60] bg-ink-900/40 p-4 lg:hidden" role="dialog" aria-modal="true" aria-label="Filtres du catalogue" onMouseDown={() => setFiltersOpen(false)}>
+                <div className="absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-[1.75rem] bg-ink-50 p-5 shadow-2xl" onMouseDown={(event) => event.stopPropagation()}>
+                  <div className="mb-4 flex items-center justify-between">
+                    <div>
+                      <p className="text-lg font-bold text-ink-900">Filtrer les offres</p>
+                      <p className="text-xs text-ink-500">Affine le catalogue en quelques choix.</p>
+                    </div>
+                    <button onClick={() => setFiltersOpen(false)} className="rounded-full border border-ink-200 bg-white p-2 text-ink-700" aria-label="Fermer les filtres">✕</button>
+                  </div>
+                  {filterControls}
+                  <div className="mt-4 flex gap-3">
+                    <button onClick={resetFilters} className="flex-1 rounded-xl border-2 border-ink-900 bg-white px-4 py-3 text-sm font-bold text-ink-900">Réinitialiser</button>
+                    <button onClick={() => setFiltersOpen(false)} className="flex-[1.4] rounded-xl border-2 border-ink-900 bg-ink-900 px-4 py-3 text-sm font-bold text-brand-500">Voir {filtered.length} offres</button>
+                  </div>
+                </div>
               </div>
             )}
 
@@ -360,7 +379,7 @@ function CatalogueContent() {
                 {pageItems.length === 0 ? (
                   <p className="py-10 text-center text-ink-400">Aucun service pour ces filtres.</p>
                 ) : (
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 2xl:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 2xl:grid-cols-4">
                     {pageItems.map((item) => (
                       <ServiceCard key={item.id} item={item} />
                     ))}

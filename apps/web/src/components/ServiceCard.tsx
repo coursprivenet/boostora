@@ -44,14 +44,14 @@ export function ServiceCard({ item }: { item: CatalogItem }) {
           {displayPlatform(item.platform)}
         </span>
         <div className="mt-3 flex items-start gap-1.5">
-          <h3 className="line-clamp-2 text-base font-semibold leading-snug text-ink-900">{displayName(item.name)}</h3>
+          <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-ink-900 sm:text-base">{displayName(item.name)}</h3>
           <Tooltip text={serviceInfo} />
         </div>
         {item.description && (
-          <p className="mt-1.5 line-clamp-2 text-sm text-ink-500">{item.description}</p>
+          <p className="mt-1.5 hidden line-clamp-2 text-sm text-ink-500 sm:block">{item.description}</p>
         )}
         {!item.refillSupported && (
-          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-ink-50 px-2.5 py-1 text-xs font-medium text-ink-500">
+          <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-ink-50 px-2.5 py-1 text-[11px] font-medium text-ink-500 sm:mt-3 sm:text-xs">
             Sans refill
             <Tooltip text="Ce service n'inclut pas de remplacement automatique si une partie de la livraison baisse plus tard." />
           </p>
@@ -62,13 +62,13 @@ export function ServiceCard({ item }: { item: CatalogItem }) {
             <Tooltip text="Information spécifique à cette offre." />
           </p>
         )}
-        <p className="mt-4 text-xs text-ink-400">
+        <p className="mt-3 text-[11px] text-ink-400 sm:mt-4 sm:text-xs">
           Commande possible : {item.minQuantity.toLocaleString("fr-FR")} à {item.maxQuantity.toLocaleString("fr-FR")} unités
         </p>
       </div>
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 pt-4">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 pt-3 sm:mt-5 sm:pt-4">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-0.5">
-          <span className="text-lg font-semibold text-ink-900">{formatXof(item.priceClientXof)}</span>
+          <span className="text-base font-semibold text-ink-900 sm:text-lg">{formatXof(item.priceClientXof)}</span>
           <span className="text-xs font-normal text-ink-500">{priceReferenceLabel(item)}</span>
           <Tooltip text={item.paymentMinimumApplied
             ? "Ce service ne peut pas atteindre naturellement le minimum de paiement : 100 FCFA est donc le montant minimal facturé."
