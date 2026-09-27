@@ -91,12 +91,17 @@ export function Navbar() {
           </div>
         )}
         {!loading && !user && (
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center lg:hidden">
             <Link
               href="/login"
-              className="rounded-lg border-2 border-ink-900 bg-brand-500 px-3 py-1.5 text-xs font-bold text-ink-900 shadow-sm transition active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-500 transition-colors hover:border-ink-900 hover:text-ink-900 active:scale-95"
+              aria-label="Connexion"
+              title="Connexion"
             >
-              Connexion
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4 4-7 8-7s8 3 8 7" />
+              </svg>
             </Link>
           </div>
         )}
