@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="print:hidden mt-auto border-t-2 border-ink-900 bg-ink-900 text-white">
+    <footer className="site-footer print:hidden mt-auto border-t-2 border-ink-900 bg-ink-900 text-white">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-6 py-6 text-sm text-ink-300 sm:flex-row">
         <p>© {new Date().getFullYear()} Wassago</p>
         <nav className="flex gap-5">

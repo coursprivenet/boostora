@@ -38,7 +38,11 @@ export function PwaInstallPrompt() {
       });
     }
 
-    if (isStandalone() || !canShowAgain()) return;
+    if (isStandalone()) {
+      document.documentElement.classList.add("pwa-standalone");
+      return;
+    }
+    if (!canShowAgain()) return;
 
     const onBeforeInstallPrompt = (event: Event) => {
       event.preventDefault();

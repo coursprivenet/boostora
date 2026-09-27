@@ -26,6 +26,18 @@ body {
   display: none;
 }
 
+/* An installed PWA has the dedicated bottom navigation. The website footer only
+   makes sense in a browser and should not consume app screen space. */
+@media (display-mode: standalone) {
+  .site-footer {
+    display: none;
+  }
+}
+
+.pwa-standalone .site-footer {
+  display: none;
+}
+
 @keyframes hero-float {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-14px) rotate(-0.6deg); }
