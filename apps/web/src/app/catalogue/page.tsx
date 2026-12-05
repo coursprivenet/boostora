@@ -8,6 +8,7 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { Tooltip } from "@/components/Tooltip";
 import { NetworkLogo } from "@/components/NetworkLogo";
 import type { SocialNetworkSlug } from "@/lib/social-networks";
+import { normalizeText, parseServiceName } from "@/lib/service-display";
 
 const PAGE_SIZE = 20;
 const PLATFORM_PREFIXES = ["Instagram", "TikTok", "Facebook", "WhatsApp", "Telegram"];
@@ -79,6 +80,7 @@ function CatalogueContent() {
   const [typeFilter, setTypeFilter] = useState<string | null>(null);
   const [targetingFilter, setTargetingFilter] = useState<"all" | "worldwide" | "country">("all");
   const [refillOnly, setRefillOnly] = useState(false);
+  const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"default" | "price-asc" | "price-desc">("default");
   const [page, setPage] = useState(1);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -122,7 +124,7 @@ function CatalogueContent() {
 
   useEffect(() => {
     setPage(1);
-  }, [platformFilter, typeFilter, targetingFilter, refillOnly, sort]);
+  }, [platformFilter, typeFilter, targetingFilter, refillOnly, sort, query]);
 
   const filtered = useMemo(() => {
     if (!services) return [];
@@ -133,6 +135,12 @@ function CatalogueContent() {
       list = list.filter((s) => isCountryTargeted(s.name) === (targetingFilter === "country"));
     }
     if (refillOnly) list = list.filter((s) => s.refillSupported);
+    const needle = normalizeText(query.trim());
+    if (needle) {
+      list = list.filter((s) =>
+        normalizeText(`${s.platform} ${s.category.name} ${parseServiceName(s.name).title} ${s.name}`).includes(needle),
+      );
+    }
     if (sort === "default") {
       list = [...list].sort((a, b) => {
         const botDiff = Number(isBotService(a)) - Number(isBotService(b));
@@ -150,7 +158,7 @@ function CatalogueContent() {
       });
     }
     return list;
-  }, [services, platformFilter, typeFilter, targetingFilter, refillOnly, sort]);
+  }, [services, platformFilter, typeFilter, targetingFilter, refillOnly, sort, query]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -186,9 +194,9 @@ function CatalogueContent() {
       </select>
 
       <div className="mt-4">
-        <span className="text-xs font-semibold uppercase tracking-wide text-ink-400">Trier par prix</span>
+        <span className="text-xs font-semibold uppercase tracking-wide text-ink-400">Trier par</span>
         <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className={selectClass}>
-          <option value="default">Par défaut</option>
+          <option value="default">Recommandé</option>
           <option value="price-asc">Prix croissant</option>
           <option value="price-desc">Prix décroissant</option>
         </select>
@@ -198,8 +206,8 @@ function CatalogueContent() {
         <label className="flex items-start gap-2 text-sm text-ink-700">
           <input type="checkbox" checked={refillOnly} onChange={(e) => setRefillOnly(e.target.checked)} className="mt-0.5" />
           <span className="flex items-center gap-1">
-            Avec refill uniquement
-            <Tooltip text="Le refill est une garantie : si le nombre livré baisse après coup (compte suspendu, purge de la plateforme...), le service le remplace gratuitement pendant une période donnée. Sans refill, aucun remplacement n'est offert." />
+            Avec garantie remplacement uniquement
+            <Tooltip text="La garantie de remplacement : si le nombre livré baisse après coup (compte suspendu, purge de la plateforme...), le service le remplace gratuitement pendant une période donnée. Sans garantie, aucun remplacement n'est offert." />
           </span>
         </label>
       </div>
@@ -213,13 +221,13 @@ function CatalogueContent() {
           <div className="flex flex-col items-center gap-4 md:flex-row md:items-center md:justify-between">
             <div className="text-center md:text-left flex-1">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-500 sm:text-sm">
-                Catalogue complet · Tous réseaux
+                Catalogue · Instagram, TikTok, Facebook, WhatsApp, Telegram
               </p>
               <h1 className="mt-2 max-w-2xl text-[28px] font-bold leading-[1.08] tracking-tight text-ink-900 sm:mt-3 sm:text-4xl lg:text-5xl">
-                Achète des abonnés, vues, likes et partages pour tous tes réseaux.
+                Achète des abonnés, vues, likes et partages pour tes réseaux sociaux.
               </h1>
               <p className="mt-3 hidden max-w-xl text-sm leading-relaxed text-ink-600 sm:block sm:text-base">
-                Explore l&apos;ensemble de nos services pour propulser ta visibilité sur Instagram, TikTok, Facebook et plus.
+                Explore nos services pour propulser ta visibilité sur Instagram, TikTok, Facebook, WhatsApp et Telegram.
                 Choisis ton offre, ajuste la quantité selon tes objectifs et règle en Francs CFA par Mobile Money en toute simplicité.
               </p>
             </div>
@@ -341,6 +349,21 @@ function CatalogueContent() {
               </button>
             </div>
 
+            <div className="relative mb-4">
+              <svg className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Rechercher un service (ex : abonnés tiktok)"
+                aria-label="Rechercher un service"
+                className="w-full rounded-xl border-2 border-ink-900 bg-white py-2.5 pl-9 pr-3 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-400"
+              />
+            </div>
+
             {filtersOpen && (
               <div className="fixed inset-0 z-[60] bg-ink-900/40 p-4 lg:hidden" role="dialog" aria-modal="true" aria-label="Filtres du catalogue" onMouseDown={() => setFiltersOpen(false)}>
                 <div className="absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-[1.75rem] bg-ink-50 p-5 shadow-2xl" onMouseDown={(event) => event.stopPropagation()}>
@@ -372,7 +395,7 @@ function CatalogueContent() {
             {services !== null && !error && (
               <>
                 {pageItems.length === 0 ? (
-                  <p className="py-10 text-center text-ink-400">Aucun service pour ces filtres.</p>
+                  <p className="py-10 text-center text-ink-400">Aucun service pour cette recherche ou ces filtres.</p>
                 ) : (
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 2xl:grid-cols-4">
                     {pageItems.map((item) => (

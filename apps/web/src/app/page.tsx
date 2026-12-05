@@ -57,8 +57,8 @@ export default function HomePage() {
               Plus d&apos;abonnés. Plus de vues. Plus d&apos;impact.
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-600 lg:mx-0 lg:text-lg">
-              Wassago propose des abonnés, likes, vues et commentaires pour vos réseaux sociaux.
-              Choisissez ce qu&apos;il vous faut, payez facilement par Mobile Money et gardez le contrôle sur votre commande.
+              Wassago propose des abonnés, likes, vues et commentaires pour tes réseaux sociaux.
+              Choisis ce qu&apos;il te faut, paie facilement par Mobile Money et garde le contrôle sur ta commande.
             </p>
             <Link
               href="/catalogue"

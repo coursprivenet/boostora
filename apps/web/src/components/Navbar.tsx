@@ -74,7 +74,7 @@ export function Navbar() {
           <img
             src="/brand/wassago-logo-horizontal.png"
             alt="Wassago, Grandir ensemble"
-            className="h-9 w-auto object-contain sm:h-10"
+            className="h-9 w-auto object-contain sm:h-11 lg:h-12"
           />
         </Link>
         {!loading && user && (
@@ -105,7 +105,7 @@ export function Navbar() {
             </Link>
           </div>
         )}
-        <nav className="hidden items-center gap-6 text-sm font-medium text-ink-600 lg:flex">
+        <nav className="hidden items-center gap-7 text-base font-medium text-ink-600 lg:flex">
           <Link href="/" className={linkClass("/")}>
             Accueil
           </Link>
@@ -139,7 +139,7 @@ export function Navbar() {
                 Connexion
               </Link>
               <Link href="/register">
-                <Button variant="primary" className="!py-2">
+                <Button variant="primary" className="!py-2.5 !text-base">
                   Créer un compte
                 </Button>
               </Link>

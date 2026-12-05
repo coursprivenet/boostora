@@ -267,7 +267,7 @@ export function SocialNetworkLanding({ network }: { network: SocialNetworkSlug }
       <section className="border-t border-ink-200 bg-white px-4 py-8 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <p className="mb-4 text-center text-xs font-bold uppercase tracking-wider text-ink-400">
-            La garantie Wassago sur vos commandes {content.name}
+            La garantie Wassago sur tes commandes {content.name}
           </p>
           <div className="grid gap-3 sm:grid-cols-3">
             {content.benefits.map((benefit, index) => (
@@ -287,9 +287,9 @@ export function SocialNetworkLanding({ network }: { network: SocialNetworkSlug }
 
       {/* Compact Bottom Banner */}
       <section className="bg-ink-900 px-6 py-10 text-center text-white">
-        <h2 className="text-xl font-bold sm:text-2xl">Prêt à faire grandir votre compte {content.name} ?</h2>
+        <h2 className="text-xl font-bold sm:text-2xl">Prêt à faire grandir ton compte {content.name} ?</h2>
         <p className="mx-auto mt-2 max-w-md text-xs text-ink-300 sm:text-sm">
-          Collez votre lien, sélectionnez votre volume et payez par Mobile Money en quelques secondes.
+          Colle ton lien, sélectionne ton volume et paie par Mobile Money en quelques secondes.
         </p>
         <Link
           href="/catalogue"
