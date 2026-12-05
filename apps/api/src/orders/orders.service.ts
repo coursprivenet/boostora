@@ -29,6 +29,8 @@ import { ConfirmPaymentDto } from "./dto/confirm-payment.dto";
 import { RefundOrderDto } from "./dto/refund-order.dto";
 
 const RETRYABLE_PANELFOLLOWS_HTTP_STATUSES = [429, 502, 503];
+/** Min delay between two on-demand provider polls for the same order (public tracking). */
+const TRACKING_REFRESH_MS = 45_000;
 
 /** Mirrors the frontend's recommendedDripfeedDays heuristic (checkout page) — kept in
  * sync manually since this is the authoritative, server-enforced minimum, not just a
@@ -1197,17 +1199,32 @@ export class OrdersService {
    * using its secret trackingToken.
    */
   async getByTrackingToken(token: string) {
-    const order = await this.prisma.order.findUnique({
-      where: { trackingToken: token },
-      include: {
-        catalogService: {
-          include: { providerService: true },
+    const load = () =>
+      this.prisma.order.findUnique({
+        where: { trackingToken: token },
+        include: {
+          catalogService: {
+            include: { providerService: true },
+          },
+          payment: true,
         },
-        payment: true,
-      },
-    });
+      });
+    let order = await load();
     if (!order) {
       throw new NotFoundException("Commande introuvable avec cette clé de suivi");
+    }
+
+    // Pull fresh status from the provider on demand (throttled by updatedAt, which every
+    // applyProviderOrderUpdate bumps), so tracking never depends on the daily cron alone.
+    const isActive = order.orderStatus === OrderStatus.QUEUED || order.orderStatus === OrderStatus.PROCESSING;
+    if (isActive && order.providerOrderId != null && Date.now() - order.updatedAt.getTime() > TRACKING_REFRESH_MS) {
+      try {
+        const remote = await this.panelFollows.getOrder(order.providerOrderId);
+        await this.applyProviderOrderUpdate(order.providerOrderId, remote);
+        order = (await load()) ?? order;
+      } catch (err) {
+        this.logger.warn(`On-demand refresh failed for order ${order.id}: ${(err as Error).message}`);
+      }
     }
 
     const delivered =

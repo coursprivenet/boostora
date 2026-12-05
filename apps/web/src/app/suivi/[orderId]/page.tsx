@@ -137,9 +137,9 @@ export default function TrackingPage() {
   }
 
   const delivered = order.delivered ?? 0;
-  const progressPercent =
-    order.progressPercent ??
-    (order.orderStatus === "COMPLETED" ? 100 : IN_PROGRESS_STATUSES.has(order.orderStatus) ? 15 : 0);
+  // Only real provider data drives the percentage; without it the bar is indeterminate.
+  const progressPercent: number | null =
+    order.orderStatus === "COMPLETED" ? 100 : order.progressPercent ?? null;
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:py-12">
@@ -224,7 +224,7 @@ export default function TrackingPage() {
             <span className="text-ink-900">
               {order.orderStatus === "COMPLETED"
                 ? "100%"
-                : order.remains != null
+                : order.remains != null && progressPercent != null
                   ? `${progressPercent}% (${delivered} / ${order.quantity})`
                   : order.orderStatus === "PROCESSING" || order.orderStatus === "IN_PROGRESS"
                     ? "En cours de distribution"
@@ -239,9 +239,11 @@ export default function TrackingPage() {
                   ? "bg-emerald-500"
                   : order.orderStatus === "CANCELLED" || order.orderStatus === "SUBMIT_FAILED"
                     ? "bg-rose-500"
-                    : "animate-pulse bg-brand-500"
+                    : progressPercent == null
+                      ? "animate-pulse bg-brand-200"
+                      : "bg-brand-500"
               }`}
-              style={{ width: `${Math.max(5, Math.min(100, progressPercent))}%` }}
+              style={{ width: `${progressPercent == null ? 100 : Math.min(100, progressPercent)}%` }}
             />
           </div>
 
