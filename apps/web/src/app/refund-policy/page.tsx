@@ -40,7 +40,7 @@ export default function RefundPolicyPage() {
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>
               la baisse ou la disparition des abonnés, vues ou interactions résulte d&apos;une action
-              de modération de la plateforme sociale visée (Instagram, TikTok, Facebook, YouTube,
+              de modération de la plateforme sociale visée (Instagram, TikTok, Facebook,
               etc.), Wassago n&apos;a aucun contrôle sur ces décisions ;
             </li>
             <li>

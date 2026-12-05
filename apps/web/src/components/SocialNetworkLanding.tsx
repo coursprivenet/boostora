@@ -12,12 +12,7 @@ const ANIMATION_DURATIONS: Record<SocialNetworkSlug, string> = {
   instagram: "4.8s",
   tiktok: "4.1s",
   facebook: "5.2s",
-  youtube: "4.5s",
-  spotify: "5.5s",
-  twitter: "4.3s",
   whatsapp: "5.0s",
-  snapchat: "4.6s",
-  linkedin: "5.3s",
   telegram: "4.4s",
 };
 

@@ -46,11 +46,11 @@ const EMPTY_FORM: FormState = {
 
 const PAGE_SIZE = 20;
 const PLATFORM_LABELS: Record<string, string> = {
-  instagram: "Instagram", tiktok: "TikTok", facebook: "Facebook", youtube: "YouTube",
-  spotify: "Spotify", twitter: "X (Twitter)", whatsapp: "WhatsApp", snapchat: "Snapchat",
-  linkedin: "LinkedIn", telegram: "Telegram",
+  instagram: "Instagram", tiktok: "TikTok", facebook: "Facebook",
+  whatsapp: "WhatsApp",
+  telegram: "Telegram",
 };
-const PLATFORM_PREFIXES = ["Instagram", "TikTok", "Facebook", "YouTube", "Spotify", "X", "WhatsApp", "Snapchat", "LinkedIn", "Telegram"];
+const PLATFORM_PREFIXES = ["Instagram", "TikTok", "Facebook", "WhatsApp", "Telegram"];
 const TYPE_PRIORITY = ["Abonnés", "J'aime", "Commentaires", "Partages"];
 
 function typeOf(categoryName: string): string {

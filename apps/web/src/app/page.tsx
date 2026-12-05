@@ -139,7 +139,7 @@ export default function HomePage() {
       <section className="bg-ink-900 px-6 py-14 text-center">
         <h2 className="text-2xl font-semibold text-white">Prêt à décoller ?</h2>
         <p className="mx-auto mt-2 max-w-md text-ink-300">
-          Instagram, TikTok, Facebook, YouTube : un catalogue complet t&apos;attend.
+          Instagram, TikTok, Facebook : un catalogue complet t&apos;attend.
         </p>
         <Link
           href="/catalogue"

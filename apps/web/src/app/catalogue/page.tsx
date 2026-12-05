@@ -10,11 +10,11 @@ import { NetworkLogo } from "@/components/NetworkLogo";
 import type { SocialNetworkSlug } from "@/lib/social-networks";
 
 const PAGE_SIZE = 20;
-const PLATFORM_PREFIXES = ["Instagram", "TikTok", "Facebook", "YouTube", "Spotify", "X", "WhatsApp", "Snapchat", "LinkedIn", "Telegram"];
+const PLATFORM_PREFIXES = ["Instagram", "TikTok", "Facebook", "WhatsApp", "Telegram"];
 const PLATFORM_LABELS: Record<string, string> = {
-  instagram: "Instagram", tiktok: "TikTok", facebook: "Facebook", youtube: "YouTube",
-  spotify: "Spotify", twitter: "X (Twitter)", whatsapp: "WhatsApp", snapchat: "Snapchat",
-  linkedin: "LinkedIn", telegram: "Telegram",
+  instagram: "Instagram", tiktok: "TikTok", facebook: "Facebook",
+  whatsapp: "WhatsApp",
+  telegram: "Telegram",
 };
 
 // Category names are stored as "<Plateforme> <Type>" in French (e.g. "Instagram Abonnés").
@@ -35,23 +35,19 @@ const CATEGORY_PRIORITY = [
   "facebook-followers",
   "facebook-likes",
   "instagram-followers",
-  "youtube-views",
   "tiktok-followers",
   "facebook-views",
   "instagram-likes",
   "tiktok-views",
-  "youtube-subscribers",
   "facebook-reactions",
   "instagram-views",
   "tiktok-likes",
   "facebook-shares",
   "instagram-shares",
   "tiktok-shares",
-  "youtube-likes",
   "facebook-comments",
   "instagram-comments",
   "tiktok-comments",
-  "youtube-comments",
 ];
 
 function defaultCatalogRank(service: CatalogItem): number {
@@ -223,7 +219,7 @@ function CatalogueContent() {
                 Achète des abonnés, vues, likes et partages pour tous tes réseaux.
               </h1>
               <p className="mt-3 hidden max-w-xl text-sm leading-relaxed text-ink-600 sm:block sm:text-base">
-                Explore l&apos;ensemble de nos services pour propulser ta visibilité sur Instagram, TikTok, Facebook, YouTube et plus.
+                Explore l&apos;ensemble de nos services pour propulser ta visibilité sur Instagram, TikTok, Facebook et plus.
                 Choisis ton offre, ajuste la quantité selon tes objectifs et règle en Francs CFA par Mobile Money en toute simplicité.
               </p>
             </div>
@@ -291,8 +287,7 @@ function CatalogueContent() {
             {platforms.map(([pf, count]) => {
               const slug = pf.toLowerCase() as SocialNetworkSlug;
               const isKnown = [
-                "instagram", "tiktok", "facebook", "youtube", "spotify",
-                "twitter", "whatsapp", "snapchat", "linkedin", "telegram"
+                "instagram", "tiktok", "facebook", "whatsapp", "telegram"
               ].includes(slug);
 
               return (

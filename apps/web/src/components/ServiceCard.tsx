@@ -22,7 +22,7 @@ function displayName(name: string) {
 }
 
 function displayPlatform(platform: string) {
-  return ({ instagram: "Instagram", tiktok: "TikTok", facebook: "Facebook", youtube: "YouTube", spotify: "Spotify", twitter: "X (Twitter)", whatsapp: "WhatsApp", snapchat: "Snapchat", linkedin: "LinkedIn", telegram: "Telegram" } as Record<string, string>)[platform] ?? platform;
+  return ({ instagram: "Instagram", tiktok: "TikTok", facebook: "Facebook", whatsapp: "WhatsApp", telegram: "Telegram" } as Record<string, string>)[platform] ?? platform;
 }
 
 function isGenericNoRefillWarning(warning: string | null): boolean {

@@ -11,7 +11,6 @@ const ICONS: {
   { src: "/illustrations/hero/instagram.svg", className: "left-[0%] top-[2%]", size: "w-12", anim: "hero-float", duration: 5, delay: 0 },
   { src: "/illustrations/hero/tiktok.svg", className: "left-[36%] top-[0%]", size: "w-11", anim: "hero-swing", duration: 4, delay: 0.4 },
   { src: "/illustrations/hero/facebook.svg", className: "left-[8%] top-[42%]", size: "w-11", anim: "hero-float", duration: 7, delay: 0.8 },
-  { src: "/illustrations/hero/youtube.svg", className: "right-[2%] top-[6%]", size: "w-12", anim: "hero-float", duration: 5.5, delay: 1.2 },
   { src: "/illustrations/hero/heart.svg", className: "left-[27%] top-[14%]", size: "w-8", anim: "hero-pulse", duration: 1.8, delay: 0.2 },
   { src: "/illustrations/hero/chart.svg", className: "left-[44%] top-[4%]", size: "w-16", anim: "hero-bounce", duration: 2.6, delay: 0.3 },
   { src: "/illustrations/hero/star.svg", className: "right-[16%] top-[0%]", size: "w-6", anim: "hero-twinkle", duration: 3, delay: 0 },

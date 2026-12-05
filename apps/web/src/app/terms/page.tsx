@@ -34,7 +34,7 @@ export default function TermsPage() {
           <p className="mt-2">
             Wassago ne garantit pas que les résultats obtenus (abonnés, vues, engagement, etc.)
             resteront stables dans le temps. Les plateformes sociales (Instagram, TikTok, Facebook,
-            YouTube, etc.) appliquent leurs propres règles de modération et peuvent, à tout moment et
+            etc.) appliquent leurs propres règles de modération et peuvent, à tout moment et
             de leur seule initiative, retirer des abonnés, des vues ou des interactions, ou
             restreindre un compte. Wassago n&apos;a aucun contrôle sur ces décisions et ne peut en
             être tenue responsable.
